@@ -243,7 +243,7 @@
         </div>
 
         <!-- 連結卡片 1: Travel Blog -->
-       <a href="https://chantszying.github.io/urban-wilder/#travel" class="link-item">
+        <a href="https://chantszying.github.io/urban-wilder/travel.html" class="link-item">
             <div class="link-title">
                 <span>🌿 Eco & Wildlife Chats</span>
             </div>
@@ -257,7 +257,7 @@
         </a>
 
         <!-- 連結卡片 2: My Gallery -->
-        <a href="https://chantszying.github.io/urban-wilder/#gallery" class="link-item">
+        <a href="https://chantszying.github.io/urban-wilder/gallery.html" class="link-item">
             <div class="link-title">
                 <span>🎞️ Film Photography Walks</span>
             </div>
@@ -271,7 +271,7 @@
         </a>
 
         <!-- 連結卡片 3: Project -->
-        <a href="https://chantszying.github.io/urban-wilder/#project" class="link-item">
+        <a href="https://chantszying.github.io/urban-wilder/project.html" class="link-item">
             <div class="link-title">
                 <span>✨ Creative Projects</span>
             </div>
@@ -285,25 +285,23 @@
         </a>
 
         <!-- 進入主網站連結 -->
-       <a href="https://chantszying.github.io/urban-wilder/" class="enter-website">
-           <span class="en">Enter Full Website</span><span class="lang-zh">進入完整網站</span>
-       </a>
+        <a href="https://chantszying.github.io/urban-wilder/" class="enter-website">
+            <span class="en">Enter Full Website</span><span class="lang-zh">進入完整網站</span>
+        </a>
     </div>
 
     <script>
-        let currentLang = 'en';
-        function toggleLanguage() {
-            const body = document.body;
-            if (currentLang === 'en') {
-                body.classList.remove('lang-en');
-                body.classList.add('lang-zh');
-                currentLang = 'zh';
-            } else {
-                body.classList.remove('lang-zh');
-                body.classList.add('lang-en');
-                currentLang = 'en';
-            }
+        let currentLang = localStorage.getItem('urban_wilder_lang') || 'en';
+        function applyLanguage(lang) {
+            document.body.classList.remove('lang-en', 'lang-zh');
+            document.body.classList.add(lang === 'zh' ? 'lang-zh' : 'lang-en');
         }
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'zh' : 'en';
+            localStorage.setItem('urban_wilder_lang', currentLang);
+            applyLanguage(currentLang);
+        }
+        applyLanguage(currentLang);
     </script>
 </body>
 </html>
